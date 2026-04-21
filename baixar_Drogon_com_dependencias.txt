@@ -1,0 +1,4 @@
+git clone https://github.com/drogonframework/drogon.git
+cd drogon
+git submodule update --init
+cd ..
