@@ -17,7 +17,7 @@ public:
         bool zerosEsquerda);
 
     static bool isNumeroPar(
-        long double inteiro);
+        long long inteiro);
 
 private:
     static long double aplicarArredondamento(

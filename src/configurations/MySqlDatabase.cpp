@@ -1,21 +1,20 @@
 #include "configurations/MySqlDatabase.h"
 #include <cppconn/statement.h>
 
-MySqlDatabase::MySqlDatabase()
-{
-    driver = sql::mysql::get_mysql_driver_instance();
-    url = "tcp://127.0.0.1:3306";
-    user = "root";
-    password = "bancodedados";
-    schema = "estudo_api_clinica";
-}
+MySqlDatabase::MySqlDatabase() = default;
 
 void MySqlDatabase::connect()
 {
-    conn = std::unique_ptr<sql::Connection>(
-        driver->connect(url, user, password));
+    auto driver = sql::mysql::get_mysql_driver_instance();
 
-    conn->setSchema(schema);
+    auto sqlConnection = driver->connect(
+        "tcp://127.0.0.1:3306",
+        "root",
+        "bancodedados");
+
+    conn = std::unique_ptr<sql::Connection>(sqlConnection);
+
+    conn->setSchema("estudo_api_clinica");
 
     auto stmt = std::unique_ptr<sql::Statement>(conn->createStatement());
     stmt->execute("SET time_zone = '-03:00'");
@@ -29,17 +28,14 @@ void MySqlDatabase::disconnect()
     }
 }
 
-std::unique_ptr<sql::ResultSet> MySqlDatabase::executeQuery(
-    const std::string &query)
+std::unique_ptr<sql::ResultSet> MySqlDatabase::executeQuery(const std::string &query)
 {
     auto stmt = std::unique_ptr<sql::Statement>(conn->createStatement());
-    return std::unique_ptr<sql::ResultSet>(
-        stmt->executeQuery(query));
+    return std::unique_ptr<sql::ResultSet>(stmt->executeQuery(query));
 }
 
-void MySqlDatabase::executeCommand(
-    const std::string &command)
+bool MySqlDatabase::executeCommand(const std::string &command)
 {
     auto stmt = std::unique_ptr<sql::Statement>(conn->createStatement());
-    stmt->execute(command);
+    return stmt->execute(command);
 }

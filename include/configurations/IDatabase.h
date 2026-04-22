@@ -12,9 +12,7 @@ public:
     virtual void connect() = 0;
     virtual void disconnect() = 0;
 
-    virtual std::unique_ptr<sql::ResultSet> executeQuery(
-        const std::string &query) = 0;
+    virtual std::unique_ptr<sql::ResultSet> executeQuery(const std::string &query) = 0;
 
-    virtual void executeCommand(
-        const std::string &command) = 0;
+    virtual bool executeCommand(const std::string &command) = 0;
 };

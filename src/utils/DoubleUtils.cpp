@@ -46,7 +46,7 @@ long double DoubleUtils::aplicarArredondamento(
 
     case Arredondamento::HALF_EVEN:
     {
-        long double inteiro = std::floor(valor);
+        auto inteiro = static_cast<long long>(std::floor(valor));
         long double frac = valor - inteiro;
 
         if (frac > 0.5L) {
@@ -59,7 +59,7 @@ long double DoubleUtils::aplicarArredondamento(
 
         // exatamente .5 → par
         if (isNumeroPar(inteiro)) {
-            return inteiro;
+            return static_cast<long double>(inteiro);
         } else {
             return inteiro + 1.0L;
         }
@@ -72,6 +72,6 @@ long double DoubleUtils::aplicarArredondamento(
     return valor;
 }
 
-bool DoubleUtils::isNumeroPar(long double inteiro) {
-    return std::fmod(inteiro, 2.0L) == 0.0L;
+bool DoubleUtils::isNumeroPar(long long inteiro) {
+    return inteiro % 2 == 0;
 }
